@@ -1,0 +1,85 @@
+/* Estilos mínimos para las páginas legales.
+   Si ya tienes una hoja de estilos del sitio, enlázala en las páginas
+   y puedes borrar este archivo o dejarlo solo para ajustes de texto largo. */
+:root {
+  --texto: #1a1a1a;
+  --suave: #5a5a5a;
+  --acento: #b3121c;
+  --linea: #e3e3e3;
+  --fondo: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --texto: #ececec;
+    --suave: #a8a8a8;
+    --acento: #ff6b73;
+    --linea: #333;
+    --fondo: #141414;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+.legal-cabecera {
+  border-bottom: 3px solid var(--acento);
+  padding: 14px 20px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.legal-cabecera a {
+  color: var(--texto);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+.legal {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+.legal h1 {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+.legal h2 {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.2rem;
+  margin: 2rem 0 0.4rem;
+}
+.legal .fecha { color: var(--suave); font-size: 0.9rem; margin: 0 0 1.5rem; }
+.legal a { color: var(--acento); }
+.legal a:focus-visible, .legal-cabecera a:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+.legal ul { padding-left: 1.2rem; }
+.legal table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.legal th, .legal td {
+  border: 1px solid var(--linea);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.tabla-scroll { overflow-x: auto; }
+.pendiente {
+  background: #fff3b0;
+  color: #1a1a1a;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.legal-pie {
+  border-top: 1px solid var(--linea);
+  padding: 20px;
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+.legal-pie a { color: var(--suave); margin: 0 6px; }
