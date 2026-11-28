@@ -38,3 +38,11 @@ collections:
       - { label: "Imagen destacada", name: "imagen", widget: "image", required: false }
       - { label: "Entradilla (resumen corto)", name: "resumen", widget: "text" }
       - { label: "Cuerpo de la noticia", name: "body", widget: "markdown" }
+  - name: "ajustes"
+    label: "Ajustes"
+    files:
+      - label: "Logo del sitio"
+        name: "sitio"
+        file: "ajustes/sitio.json"
+        fields:
+          - { label: "Logo (máx. 500 KB)", name: "logo", widget: "image" }
