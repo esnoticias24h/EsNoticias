@@ -46,11 +46,3 @@ collections:
         file: "ajustes/sitio.json"
         fields:
           - { label: "Logo (máx. 500 KB)", name: "logo", widget: "image" }
-  - name: "ajustes"
-    label: "Ajustes"
-    files:
-      - label: "Logo del sitio"
-        name: "sitio"
-        file: "ajustes/sitio.json"
-        fields:
-          - { label: "Logo (máx. 500 KB)", name: "logo", widget: "image" }
