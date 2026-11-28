@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>EsNoticias — Panel de Administración</title>
 </head>
 <body>
-  <!-- Incluye el script que construye la página y da vida a Decap CMS -->
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <!-- Decap CMS con versión EXACTA (sin ^). Antes de subirlo, comprueba en
+       https://www.npmjs.com/package/decap-cms cuál es la última 3.x estable
+       con más de dos semanas y cámbiala aquí si hace falta. Debe ser >= 3.1.2
+       para que DecapBridge funcione. -->
+  <script src="https://unpkg.com/decap-cms@3.6.0/dist/decap-cms.js"></script>
 </body>
 </html>
