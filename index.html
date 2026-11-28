@@ -70,9 +70,12 @@
   @keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
   /* Masthead */
-  .masthead{padding:26px 0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);}
+  .masthead{padding:18px 0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);}
   .logo{font-family:'Bitter',serif;font-weight:900;font-size:32px;letter-spacing:-0.01em;}
   .logo span{color:var(--red);}
+  .logo-link{display:inline-block;line-height:0;}
+  .logo-img{display:block;width:auto;height:72px;max-width:100%;object-fit:contain;border-radius:6px;}
+  .logo-img.logo-footer{height:56px;margin-bottom:12px;}
   .masthead-right{display:flex;align-items:center;gap:22px;}
   .date-label{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--slate);white-space:nowrap;}
   .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;background:none;}
@@ -176,6 +179,7 @@
     .newsletter-form{width:100%;}
     .newsletter-form input{width:100%;}
     .date-label{display:none;}
+    .logo-img{height:56px;}
   }
 </style>
 </head>
@@ -200,7 +204,9 @@
 <div class="wrap">
 
   <div class="masthead">
-    <div class="logo">Es<span>Noticias</span></div>
+    <a href="index.html" class="logo-link" aria-label="EsNoticias, ir a la portada">
+      <img class="logo-img" src="/images/uploads/logo.png" alt="EsNoticias">
+    </a>
     <div class="masthead-right">
       <span class="date-label" id="dateLabel"></span>
       <button class="icon-btn" id="searchToggle" title="Buscar">🔍</button>
@@ -262,7 +268,7 @@
   <footer>
     <div class="footer-grid">
       <div>
-        <div class="logo">Es<span>Noticias</span></div>
+        <img class="logo-img logo-footer" src="/images/uploads/logo.png" alt="EsNoticias">
         <p>Información clara y contrastada sobre lo que ocurre en España y en el mundo.</p>
       </div>
       <div class="footer-col">
@@ -299,6 +305,17 @@
   const today = new Date();
   const fecha = today.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   dateLabel.textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+</script>
+<script>
+  // --- Logo editable desde el CMS (Ajustes → Logo del sitio) ---
+  fetch('/ajustes/sitio.json?v=' + Date.now())
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.logo) {
+        document.querySelectorAll('.logo-img').forEach(function (img) { img.src = d.logo; });
+      }
+    })
+    .catch(function () { /* si falla, se queda el logo por defecto */ });
 </script>
 <script src="assets/noticias.js"></script>
 <script>esnRenderPortada();</script>
